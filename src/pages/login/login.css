@@ -1168,3 +1168,121 @@ will-change: transform;
         animation: none !important;
     }
 }
+
+/* Interactive Particle Network */
+.orbital-scene {
+    position: relative;
+}
+
+.particle-network {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+
+/* Cursor Spotlight */
+.hero-panel {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+
+    background: radial-gradient(
+        350px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+        rgba(255, 255, 255, 0.28),
+        rgba(193, 150, 255, 0.10) 40%,
+        transparent 75%
+    );
+
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.hero-panel.spotlight-active::before {
+    opacity: 1;
+}
+
+
+/* ===================================
+   HERO TYPOGRAPHY ANIMATION
+=================================== */
+
+.hero-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #7954b5;
+    margin-bottom: 18px;
+    opacity: 0;
+    animation: heroTextReveal 0.8s ease forwards;
+    animation-delay: 0.3s;
+}
+
+.hero-text h1 {
+    opacity: 0;
+    transform: translateY(28px);
+    animation: heroTextReveal 1s cubic-bezier(.2,.8,.2,1) forwards;
+    animation-delay: 0.5s;
+}
+
+.hero-text h1 span {
+    display: inline-block;
+    background: linear-gradient(
+        100deg,
+        #7652bd,
+        #d45dbb,
+        #8298ed
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientTextFlow 5s ease infinite;
+}
+
+.hero-text p {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: heroTextReveal 0.9s ease forwards;
+    animation-delay: 0.9s;
+    line-height: 1.8;
+}
+
+@keyframes heroTextReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gradientTextFlow {
+    0%, 100% {
+        background-position: 0% center;
+    }
+    50% {
+        background-position: 100% center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-eyebrow,
+    .hero-text h1,
+    .hero-text p,
+    .hero-text h1 span {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
