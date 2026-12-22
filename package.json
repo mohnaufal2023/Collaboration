@@ -21,7 +21,8 @@
   },
   "homepage": "https://github.com/mohnaufal2023/Collaboration#readme",
   "dependencies": {
-    "bootstrap": "^5.3.9"
+    "bootstrap": "^5.3.9",
+    "chart.js": "^4.6.3"
   },
   "devDependencies": {
     "typescript": "^7.0.2",
